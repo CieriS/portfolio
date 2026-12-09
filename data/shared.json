@@ -66,8 +66,8 @@
       "id": "yourfinance",
       "name": "yourFinance",
       "source": { "visibility": "private" },
-      "version": "1.6.0",
-      "released": "2026-12-06",
+      "version": "1.7.0",
+      "released": "2026-12-09",
       "stack": ["Rust", "PostgreSQL", "React Native", "Docker"],
       "layers": [
         { "id": "clients", "tech": "Expo · Tauri" },
