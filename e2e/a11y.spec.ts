@@ -28,8 +28,8 @@ test('the scrollable view can be reached and scrolled with the keyboard alone', 
 
   await section.focus();
   await page.keyboard.press('PageDown');
-  await page.waitForTimeout(400);
-  expect(await section.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  // Polled: on a busy machine WebKit starts the scroll more than half a second after the key.
+  await expect.poll(() => section.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
 });
 
 test('the skip link is hidden until focused, then visible, and targets the content', async ({ page }) => {
@@ -65,9 +65,9 @@ test('a view change moves focus so screen readers announce it', async ({ page })
 
   await pressViewDigit(page, 3);
   await expectView(page, 'en', 'timeline');
-  await page.waitForTimeout(300);
-
-  expect(await page.evaluate(() => document.activeElement?.getAttribute('aria-label'))).toBe(navLabel('en', 'timeline'));
+  await expect
+    .poll(() => page.evaluate(() => document.activeElement?.getAttribute('aria-label')))
+    .toBe(navLabel('en', 'timeline'));
 });
 
 test('the projects accordion always points aria-controls at a real element', async ({ page }) => {
