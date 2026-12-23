@@ -66,8 +66,8 @@
       "id": "yourfinance",
       "name": "yourFinance",
       "source": { "visibility": "private" },
-      "version": "1.8.0",
-      "released": "2026-12-12",
+      "version": "1.9.0",
+      "released": "2026-12-22",
       "stack": ["Rust", "PostgreSQL", "React Native", "Docker"],
       "layers": [
         { "id": "clients", "tech": "Expo · Tauri" },
@@ -80,8 +80,8 @@
       "id": "ariaer",
       "name": "aria-er",
       "source": { "visibility": "public", "url": "https://github.com/CieriS/aria-er" },
-      "version": "1.2.0",
-      "released": "2026-10-21",
+      "version": "1.2.1",
+      "released": "2026-12-23",
       "stack": ["Rust", "dbt", "Dagster", "DuckDB", "BigQuery", "Terraform"],
       "layers": [
         { "id": "ingestion", "tech": "Rust" },
